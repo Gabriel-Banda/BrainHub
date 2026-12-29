@@ -1,799 +1,688 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="BrainHub is getting an upgrade. We're improving your learning experience, fixing bugs and building exciting new features. We'll be back soon!">
+  <title>BrainHub — Something Better Is Coming</title>
 
-  <!-- SEO -->
-  <title>BrainHub | Free University Study Materials, Past Papers & AI Tools</title>
-  <meta name="description" content="BrainHub is a free learning platform for Zambian students offering university notes, past papers, quizzes, flashcards and an AI tutor. No login required." />
-  <meta name="keywords" content="BrainHub, Zambia study materials, CBU notes, university past papers, free study resources, CBU biology, CBU physics, CBU chemistry, CBU maths" />
-  <meta name="author" content="BrainHub" />
-  <link rel="canonical" href="https://brainhub.pages.dev/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://brainhub.pages.dev/" />
-  <meta property="og:title" content="BrainHub | Free University Study Materials" />
-  <meta property="og:description" content="Free university notes, past papers, flashcards and AI tools for Zambian students. No login needed." />
-  <meta property="og:image" content="https://brainhub.pages.dev/public/assets/images/welcome-hero.png" />
-  <meta property="og:site_name" content="BrainHub" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BrainHub | Free University Study Materials" />
-  <meta name="twitter:description" content="Free notes, past papers, flashcards and AI tools for Zambian students." />
-  <meta name="twitter:image" content="https://brainhub.pages.dev/public/assets/images/welcome-hero.png" />
-
-  <!-- PWA -->
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="BrainHub" />
-  <link rel="apple-touch-icon" href="/public/assets/images/icon.png" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "BrainHub",
-    "url": "https://brainhub.pages.dev",
-    "description": "Free university study materials, past papers, flashcards and AI tools for Zambian students.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://brainhub.pages.dev/pages/universities.html?q={search_term_string}",
-      "query-input": "required name=search_term_string"
+  <style>
+    :root {
+      --bg: #070b18;
+      --blue: #4f8cff;
+      --cyan: #38d9ff;
+      --purple: #9b6dff;
+      --text: #f4f7ff;
+      --muted: #929db5;
     }
-  }
-  </script>
 
-  <link rel="stylesheet" href="/src/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-  <link rel="icon" type="image/x-icon" href="/public/assets/images/favicon.png" />
-  <style> @media(max-width: 768px) {.desktop-only { display: none !important; }} </style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 40%, #111d3d 0%, transparent 65%),
+        #070b18;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      animation: gridMove 25s linear infinite;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .23;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 400px;
+      height: 400px;
+      background: #285dff;
+      top: -180px;
+      left: -100px;
+    }
+
+    .orb.two {
+      width: 380px;
+      height: 380px;
+      background: #823cff;
+      right: -150px;
+      top: 35%;
+      animation-delay: -5s;
+    }
+
+    .orb.three {
+      width: 300px;
+      height: 300px;
+      background: #00bfff;
+      bottom: -180px;
+      left: 30%;
+      animation-delay: -8s;
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(45px, 60px) scale(1.15); }
+    }
+
+    @keyframes gridMove {
+      to { background-position: 55px 55px; }
+    }
+
+    /* Navigation */
+
+    nav {
+      width: min(1120px, 90%);
+      margin: auto;
+      height: 95px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+      animation: appear .8s ease both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f8cff, #8b5cf6);
+      box-shadow: 0 0 30px #4f8cff55;
+      font-size: 23px;
+      animation: logoGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoGlow {
+      to { box-shadow: 0 0 35px #7d5cff99; }
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border: 1px solid #ffffff18;
+      background: #ffffff08;
+      border-radius: 50px;
+      color: #c4cde0;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(15px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #ffb547;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #ffb547;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; transform: scale(.7); }
+    }
+
+    /* Hero */
+
+    .hero {
+      width: min(950px, 90%);
+      margin: 45px auto 0;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 65px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 17px;
+      border-radius: 50px;
+      border: 1px solid #598bff35;
+      background: #598bff12;
+      color: #92b5ff;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      animation: appear .8s .1s both;
+    }
+
+    .eyebrow span {
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      margin-top: 35px;
+      font-size: clamp(43px, 7.5vw, 82px);
+      line-height: 1.08;
+      letter-spacing: -5px;
+      font-weight: 900;
+      animation: slideUp 1s .2s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        100deg,
+        #ffffff 5%,
+        #8db7ff 35%,
+        #a58aff 65%,
+        #43ddff 100%
+      );
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientMove 5s linear infinite;
+    }
+
+    @keyframes gradientMove {
+      to { background-position: 200% center; }
+    }
+
+    .description {
+      max-width: 650px;
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+      animation: slideUp 1s .35s both;
+    }
+
+    .description strong { color: #dce7ff; }
+
+    /* Animated central visual */
+
+    .visual {
+      width: 190px;
+      height: 190px;
+      margin: 45px auto 30px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      animation: appear 1.2s .4s both;
+    }
+
+    .visual-core {
+      width: 95px;
+      height: 95px;
+      border-radius: 30px;
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      background: linear-gradient(145deg, #234b9b, #6639a8);
+      box-shadow: 0 0 55px #536eff65, inset 0 0 20px #ffffff25;
+      animation: coreFloat 4s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .ring {
+      position: absolute;
+      border: 1px solid #6798ff50;
+      border-radius: 50%;
+      animation: rotate 12s linear infinite;
+    }
+
+    .ring.one {
+      inset: 4px;
+      border-style: dashed;
+    }
+
+    .ring.two {
+      inset: 20px;
+      border-color: #9c76ff65;
+      animation-direction: reverse;
+      animation-duration: 9s;
+    }
+
+    .ring::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 15px var(--cyan);
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    @keyframes coreFloat {
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    /* Feature cards */
+
+    .features {
+      width: min(850px, 100%);
+      margin: 48px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      animation: slideUp 1s .6s both;
+    }
+
+    .feature {
+      text-align: left;
+      padding: 23px 20px;
+      border: 1px solid #ffffff12;
+      background: linear-gradient(145deg, #ffffff0d, #ffffff04);
+      border-radius: 17px;
+      backdrop-filter: blur(15px);
+      transition: .35s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+      border-color: #719bff75;
+      background: #ffffff10;
+      box-shadow: 0 15px 45px #00000035;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 17px;
+      background: #568aff1c;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* Return message */
+
+    .return-message {
+      margin: 42px auto 0;
+      padding: 19px;
+      max-width: 620px;
+      border: 1px solid #ffffff12;
+      border-radius: 15px;
+      background: #ffffff06;
+      animation: slideUp 1s .8s both;
+    }
+
+    .return-message p {
+      font-size: 13px;
+      color: #b9c6df;
+      line-height: 1.8;
+    }
+
+    .return-message strong {
+      color: white;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid #ffffff0c;
+      padding: 28px 5%;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      color: #65718b;
+      font-size: 11px;
+    }
+
+    footer a {
+      color: #91b5ff;
+      text-decoration: none;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    footer a:hover { color: white; }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    /* Entrance animations */
+
+    @keyframes appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+
+    @media(max-width: 650px) {
+      nav { height: 78px; }
+      .brand { font-size: 20px; }
+      .nav-status { font-size: 10px; padding: 9px 12px; }
+
+      .hero { margin-top: 38px; }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .description {
+        font-size: 14px;
+      }
+
+      .visual {
+        margin-top: 35px;
+        transform: scale(.85);
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .feature {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        padding: 16px;
+      }
+
+      .feature-icon {
+        flex-shrink: 0;
+        margin: 0;
+      }
+
+      .feature h3 { margin-bottom: 5px; }
+
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- Page scroll progress bar -->
-<div id="progress-bar"></div>
-
-<!-- PWA Install Banner -->
-<!--
-<div class="pwa-banner" id="pwaBanner">
-  <div class="pwa-icon">📚</div>
-  <div class="pwa-text">
-    <strong>Install BrainHub</strong>
-    <span>Study offline — add to your home screen</span>
+  <div class="background">
+    <div class="grid-bg"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <canvas id="particles"></canvas>
   </div>
-  <button class="pwa-install-btn" id="pwaInstallBtn">Install</button>
-  <button class="pwa-dismiss-btn" id="pwaDismissBtn" aria-label="Dismiss"><i class="fas fa-times"></i></button>
-</div>
--->
 
-<!-- Announcement Banner -->
-<div class="announce-banner" id="announceBanner">
-  🎉 Android & Windows apps available — <a href="/pages/download.html">Download now!! →</a>
-  <button class="announce-close" id="announceClose" aria-label="Close"><i class="fas fa-times"></i></button>
-</div>
-
-<!-- Pomodoro Timer Widget -->
-<div class="pomodoro-widget" id="pomodoroWidget">
-  <div class="timer-header">
-    <h4><i class="fas fa-clock"></i> Study Timer</h4>
-    <button class="timer-close" id="timerClose"><i class="fas fa-times"></i></button>
-  </div>
-  <div class="timer-display" id="timerDisplay">25:00</div>
-  <div class="timer-controls">
-    <button class="timer-btn" id="timerStart"><i class="fas fa-play"></i> Start</button>
-    <button class="timer-btn" id="timerPause"><i class="fas fa-pause"></i> Pause</button>
-    <button class="timer-btn" id="timerReset"><i class="fas fa-redo"></i> Reset</button>
-  </div>
-  <div class="timer-session">Sessions: <span id="sessionCount">0</span></div>
-</div>
-
-<!-- Back to top -->
-<button class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-
-<!-- AI Chatbot Toggle -->
-<button class="chat-toggle-btn" id="chatToggleBtn" aria-label="Open AI Tutor">
-  <i class="fas fa-robot"></i>
-  <span class="chat-badge">AI</span>
-</button>
-
-<!-- AI Chat Window -->
-<div class="ai-chat-window" id="aiChatWindow">
-  <div class="chat-header">
-    <div class="chat-avatar"><i class="fas fa-robot"></i></div>
-    <div class="chat-header-info">
-      <h4>BrainHub AI Tutor</h4>
-      <span><span class="chat-status-dot"></span> Online · Ready to help</span>
-    </div>
-    <button class="chat-close-btn" id="chatCloseBtn"><i class="fas fa-times"></i></button>
-  </div>
-  <div class="chat-messages" id="chatMessages"></div>
-  <div class="chat-input-area">
-    <input type="text" id="chatInput" placeholder="Ask anything about your course…" autocomplete="off" />
-    <button id="chatSendBtn" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
-  </div>
-  <div class="chat-footer-note">Answers may not always be perfect</div>
-</div>
-
-<!-- Navbar -->
-<nav class="navbar">
-  <div class="container nav-container">
-    <a href="/index.html" class="logo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;color:var(--primary)"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
-      BrainHub<span class="dot">.</span>
+  <nav>
+    <a href="#" class="brand">
+      <div class="brand-icon">🧠</div>
+      BrainHub
     </a>
-    <button class="mobile-menu-btn" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
-<ul class="nav-links">
-  <li class="desktop-only"><a href="/pages/universities.html">Universities</a></li>
-  <li class="desktop-only"><a href="/pages/course.html">Courses</a></li>
-  <li class="desktop-only"><a href="/pages/quizzes.html">Quizzes</a></li>
-  <li class="desktop-only"><a href="/pages/flashcards.html">Flashcards</a></li>
-  <li data-auth-show="guest">
-    <a href="/pages/auth.html" class="btn-primary" style="padding:.4rem .9rem;border-radius:8px">Sign In</a>
-  </li>
-  <li data-auth-show="authed" style="display:none">
-    <a href="/pages/profile.html" style="display:flex;align-items:center;gap:.4rem">
-      <img data-auth-avatar src="" width="28" height="28" style="border-radius:50%;object-fit:cover;display:none;border:2px solid var(--primary)">
-      <span data-auth-name style="font-weight:700;font-size:.85rem"></span>
-    </a>
-  </li>
-  <li><button id="theme-toggle" class="btn-primary theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button></li>
-  <li><button class="nav-menu-btn" id="navMenuBtn"><i class="fas fa-grid"></i> Menu</button></li>
-</ul>
-  </div>
-</nav>
 
-<!-- Hero -->
-<header class="hero" id="main-content">
-  <div class="container hero-content">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      Free · Always updated
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      TEMPORARILY UNAVAILABLE
     </div>
-    <h1>Study smarter with<br><span class="highlight">everything in one place.</span></h1>
-    <p class="hero-sub">Access university notes, past papers, quizzes, flashcards and an AI tutor — completely free.</p>
-    <div class="search-box">
-      <i class="fas fa-search search-icon"></i>
-      <input type="text" id="searchInput" placeholder="Search for courses, universities, or topics…" onkeydown="if(event.key==='Enter') searchMaterials()" />
-      <button onclick="searchMaterials()">Search</button>
-    </div>
-<!-- Stats bar -->
-<div class="stats-bar">
-  <div class="container stats-bar-inner">
-    <div class="stats-bar-item"><i class="fas fa-file-alt" style="color:var(--primary)"></i><span><strong>50+</strong> Resources</span></div>
-    <div class="stats-bar-divider"></div>
-    <div class="stats-bar-item"><i class="fas fa-university" style="color:var(--accent)"></i><span><strong>3</strong> University</span></div>
-    <div class="stats-bar-divider"></div>
-    <div class="stats-bar-item"><i class="fas fa-user-graduate" style="color:#10b981"></i><span><strong>50+</strong> Students helped</span></div>
-    <div class="stats-bar-divider"></div>
-    <div class="stats-bar-item"><i class="fas fa-bolt" style="color:#f59e0b"></i><span><strong>Application</strong> Now Available </span></div>
-    <div class="stats-bar-divider"></div>
-    <div class="stats-bar-item"><i class="fas fa-wifi" style="color:#ef4444"></i><span><strong>Works</strong> Offline</span></div>
-  </div>
-</div>
-   </div>
-</header>
+  </nav>
 
+  <main class="hero">
 
-<!-- Features grid -->
-<section class="features container">
-  <div class="section-header reveal">
-    <div class="section-tag">Study Materials</div>
-    <h2>Everything you need to pass.</h2>
-    <p>Pick a category — notes, papers, quizzes, flashcards and more await.</p>
-  </div>
-
-  <div class="grid-container">
-    <div class="card reveal">
-      <div class="icon-box blue-bg"><i class="fas fa-university"></i></div>
-      <h3>University Notes</h3>
-      <p>Curated lecture notes, textbooks and resources organized by university, school and course.</p>
-      <a href="/pages/universities.html" class="link-btn">Browse Universities <i class="fas fa-arrow-right"></i></a>
+    <div class="eyebrow">
+      <span>✦</span> SOMETHING BIG IS IN THE WORKS
     </div>
 
-    <div class="card reveal">
-      <div class="icon-box purple-bg"><i class="fas fa-stopwatch"></i></div>
-      <h3>Topic Quizzes</h3>
-      <p>Rapid-fire questions with instant feedback to sharpen your knowledge before exams.</p>
-      <a href="/pages/quizzes.html" class="link-btn">Start Quizzing <i class="fas fa-arrow-right"></i></a>
+    <h1>
+      We're making<br>
+      BrainHub <span class="gradient-text">better.</span>
+    </h1>
+
+    <p class="description">
+      Great things take time. We're currently working behind the scenes
+      to bring you a <strong>smarter, faster and better learning experience.</strong>
+      BrainHub is temporarily unavailable while we improve your experience,
+      fix bugs and prepare exciting new features.
+    </p>
+
+    <div class="visual">
+      <div class="ring one"></div>
+      <div class="ring two"></div>
+      <div class="visual-core">🧠</div>
     </div>
 
-    <div class="card reveal">
-      <div class="icon-box green-bg"><i class="fas fa-layer-group"></i></div>
-      <h3>Flashcards</h3>
-      <p>Flip-card sessions built for fast memorization. Perfect for the final days before exams.</p>
-      <a href="/pages/flashcards.html" class="link-btn">Study Flashcards <i class="fas fa-arrow-right"></i></a>
-    </div>
+    <h2 style="font-size:17px; font-weight:700;">
+      A better learning experience is loading...
+    </h2>
 
-    <div class="card reveal">
-      <div class="icon-box teal-bg"><i class="fas fa-robot"></i></div>
-      <h3>AI Tutor</h3>
-      <p>Ask questions about any topic and get instant, our model may make mistakes, please verify important information.</p>
-      <button onclick="document.getElementById('chatToggleBtn').click()" class="link-btn" style="background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-body);font-size:inherit;">Open AI Tutor <i class="fas fa-arrow-right"></i></button>
-    </div>
-  </div>
-</section>
+    <p style="color:#8290ac; font-size:12px; margin-top:12px;">
+      We're building something worth coming back for.
+    </p>
 
-<!-- Weekly Study Challenge -->
-<section class="container" style="margin-bottom:3rem">
-  <div class="section-header reveal" style="margin-bottom:2rem">
-    <div class="section-tag">This Week</div>
-    <h2>Weekly Study Challenge</h2>
-    <p>A new question every week. Test yourself and track your streak.</p>
-  </div>
-  <div id="studyChallengeWidget"></div>
-</section>
+    <section class="features">
 
-<!-- Share bar -->
-<div class="container reveal" style="margin-bottom:2rem">
-  <div class="donate-section">
-    <div style="flex:1">
-      <div class="share-bar">
-        <span class="share-bar-label"><i class="fas fa-share-alt"></i> Share BrainHub</span>
-        <button class="share-pill whatsapp" onclick="sharePage('whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
-        <button class="share-pill twitter" onclick="sharePage('twitter')"><i class="fab fa-twitter"></i> Twitter</button>
-        <button class="share-pill facebook" onclick="sharePage('facebook')"><i class="fab fa-facebook"></i> Facebook</button>
-        <button class="share-pill copy" onclick="sharePage('copy')"><i class="fas fa-link"></i> Copy link</button>
-      </div>
-    </div>
-  </div>
-</div>
+      <article class="feature">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <h3>Better Experience</h3>
+          <p>Making BrainHub smoother, faster and easier to use.</p>
+        </div>
+      </article>
 
-<!-- Newsletter -->
-<div class="container reveal">
-  <div class="newsletter-section">
-    <h2>Stay in the loop 📬</h2>
-    <p>Get notified when new notes, past papers, and features drop. No spam — ever.</p>
-    <form class="newsletter-form" id="newsletterForm">
-      <input type="email" placeholder="your@email.com" required />
-      <button type="submit" class="newsletter-btn">Subscribe</button>
-    </form>
-    <p id="newsletterMsg"></p>
-    <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
-  </div>
-</div>
+      <article class="feature">
+        <div class="feature-icon">🛠️</div>
+        <div>
+          <h3>Bug Fixes & Stability</h3>
+          <p>Squashing bugs and improving platform reliability.</p>
+        </div>
+      </article>
 
+      <article class="feature">
+        <div class="feature-icon">🚀</div>
+        <div>
+          <h3>Exciting New Features</h3>
+          <p>Building new tools to make your learning journey better.</p>
+        </div>
+      </article>
 
-<section class="testimonials-section">
-  <div class="container">
+    </section>
 
-    <div class="section-header reveal" style="text-align:center;margin-bottom:3rem">
-      <div class="section-tag">Student Reviews</div>
-      <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;color:var(--text-900);letter-spacing:-0.03em;margin-bottom:0.5rem">
-        Loved by students across Zambia
-      </h2>
-      <p style="color:var(--text-500);max-width:500px;margin:0 auto">
-        Real feedback from students using BrainHub to study smarter.
+    <div class="return-message">
+      <p>
+        <strong>To our amazing students:</strong> Thank you for being
+        part of BrainHub. We're working hard to make your next visit
+        even better. Stay curious, keep learning, and we'll see you soon!
       </p>
-      <div class="testimonial-rating-summary">
-        <div class="trs-stars">★★★★★</div>
-        <div class="trs-score">5.0</div>
-        <div class="trs-count">from 50+ students</div>
-      </div>
     </div>
 
-    <div class="testimonials-grid">
+  </main>
 
-      <!-- Card 1 — Featured -->
-      <div class="testimonial-card testimonial-featured reveal">
-        <div class="testimonial-quote-icon">❝</div>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">
-          BrainHub literally saved my semester. I found the BIO110 cell biology notes at midnight before my exam and they were exactly what I needed. The in-browser PDF reader means I didn't even need to download anything.
-        </p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">C</div>
-          <div class="testimonial-author-info">
-            <div class="testimonial-name">Chanda M.</div>
-            <div class="testimonial-role">CBU Natural Sciences · Year 1</div>
-          </div>
-          <div class="testimonial-verified" title="Verified student">
-            <i class="fas fa-check-circle"></i>
-          </div>
-        </div>
-      </div>
+  <footer>
+    <div class="footer-inner">
+      <p>© <span id="year"></span> BrainHub. Built with ❤️ for Zambian students.</p>
 
-      <!-- Card 2 -->
-      <div class="testimonial-card reveal">
-        <div class="testimonial-quote-icon">❝</div>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">
-          The Pomodoro timer changed how I study. I use it every session now. And the AI tutor is genuinely helpful when I'm stuck on a concept — way better than just Googling it.
-        </p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">M</div>
-          <div class="testimonial-author-info">
-            <div class="testimonial-name">Mutale K.</div>
-            <div class="testimonial-role">CBU Engineering · Year 1</div>
-          </div>
-          <div class="testimonial-verified" title="Verified student">
-            <i class="fas fa-check-circle"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="testimonial-card reveal">
-        <div class="testimonial-quote-icon">❝</div>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">
-          Free, works offline, no login needed. I study on my phone with limited data and BrainHub never lets me down. This is exactly what Zambian students have been missing.
-        </p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">T</div>
-          <div class="testimonial-author-info">
-            <div class="testimonial-name">Thandiwe P.</div>
-            <div class="testimonial-role">CBU Natural Sciences · Year 1</div>
-          </div>
-          <div class="testimonial-verified" title="Verified student">
-            <i class="fas fa-check-circle"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="testimonial-card reveal">
-        <div class="testimonial-quote-icon">❝</div>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">
-          I shared BrainHub with my whole study group. The flashcards and quizzes make revision actually fun. We do the weekly challenge together every Monday now.
-        </p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">B</div>
-          <div class="testimonial-author-info">
-            <div class="testimonial-name">Bwalya N.</div>
-            <div class="testimonial-role">CBU Natural Sciences · Year 2</div>
-          </div>
-          <div class="testimonial-verified" title="Verified student">
-            <i class="fas fa-check-circle"></i>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- CTA -->
-    <div class="testimonial-cta reveal">
-      <p>Enjoying BrainHub? Help other students find it.</p>
-      <div class="testimonial-cta-btns">
-        <button class="tct-btn whatsapp" onclick="sharePage('whatsapp')">
-          <i class="fab fa-whatsapp"></i> Share on WhatsApp
-        </button>
-        <button class="tct-btn copy" onclick="sharePage('copy')">
-          <i class="fas fa-link"></i> Copy link
-        </button>
+      <div class="footer-links">
+        <a href="https://github.com/Gabriel-Banda/BrainHub" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://brainhub.pages.dev" target="_blank" rel="noopener noreferrer">BrainHub</a>
       </div>
     </div>
+  </footer>
 
-  </div>
-</section>
+  <script>
+    // Dynamic copyright year
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
 
-<style>
-/* ── Testimonials ── */
-.testimonials-section {
-  padding: 5rem 0;
-  position: relative;
-  overflow: hidden;
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.testimonials-section::before {
-  content: '❝';
-  position: absolute;
-  top: -2rem; left: 50%;
-  transform: translateX(-50%);
-  font-size: 18rem;
-  color: var(--primary);
-  opacity: 0.03;
-  font-family: Georgia, serif;
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
-}
-[data-theme="dark"] .testimonials-section {
-  background: #0c1120;
-}
+    // Floating particle animation
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
 
-/* Rating summary */
-.testimonial-rating-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 60px;
-  padding: 0.5rem 1.25rem;
-  margin-top: 1.25rem;
-}
-.trs-stars { color: #f59e0b; font-size: 0.95rem; letter-spacing: 2px; }
-.trs-score { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--text-900); }
-.trs-count { font-size: 0.8rem; color: var(--text-500); border-left: 1px solid var(--border); padding-left: 0.6rem; }
+    let particles = [];
+    let animationFrame;
+    const reducedMotion =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Grid */
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-}
-@media (max-width: 768px) {
-  .testimonials-grid { grid-template-columns: 1fr; }
-}
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-/* Card base */
-.testimonial-card {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 1.75rem;
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s ease, border-color 0.3s ease;
-  overflow: hidden;
-}
-.testimonial-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-}
-.testimonial-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 48px -12px rgba(37,99,235,0.18);
-  border-color: var(--primary);
-}
-.testimonial-card:hover::after { transform: scaleX(1); }
+    function createParticles() {
+      const count = Math.min(
+        Math.floor(window.innerWidth / 9),
+        110
+      );
 
-[data-theme="dark"] .testimonial-card { background: #131929; border-color: #1e293b; }
-[data-theme="dark"] .testimonial-card:hover { box-shadow: 0 20px 48px -12px rgba(59,130,246,0.25); }
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 2 + .5,
+        speed: Math.random() * .35 + .1,
+        opacity: Math.random() * .5 + .1
+      }));
+    }
 
-/* Featured card */
-.testimonial-featured {
-  background: linear-gradient(135deg, var(--primary-light), var(--card));
-  border-color: rgba(37,99,235,0.3);
-  grid-column: span 1;
-}
-[data-theme="dark"] .testimonial-featured {
-  background: linear-gradient(135deg, #1e3a5f, #131929);
-  border-color: rgba(59,130,246,0.3);
-}
+    function animate() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-/* Quote icon */
-.testimonial-quote-icon {
-  font-size: 2.5rem;
-  color: var(--primary);
-  opacity: 0.2;
-  font-family: Georgia, serif;
-  line-height: 1;
-  margin-bottom: 0.25rem;
-  display: block;
-}
+      particles.forEach(p => {
+        p.y -= p.speed;
 
-/* Stars */
-.testimonial-stars {
-  color: #f59e0b;
-  font-size: 0.95rem;
-  letter-spacing: 3px;
-  margin-bottom: 0.85rem;
-}
+        if (p.y < 0) {
+          p.y = window.innerHeight;
+          p.x = Math.random() * window.innerWidth;
+        }
 
-/* Text */
-.testimonial-text {
-  font-size: 0.95rem;
-  color: var(--text-700);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
-  font-style: italic;
-}
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(120,165,255,${p.opacity})`;
+        ctx.fill();
+      });
 
-/* Author */
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-.testimonial-avatar {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; font-weight: 800;
-  color: white;
-  font-family: var(--font-display);
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-.testimonial-author-info { flex: 1; }
-.testimonial-name {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-900);
-  margin-bottom: 0.1rem;
-}
-.testimonial-role { font-size: 0.78rem; color: var(--text-500); }
-.testimonial-verified {
-  color: var(--primary);
-  font-size: 1rem;
-  flex-shrink: 0;
-  opacity: 0.8;
-}
+      animationFrame = requestAnimationFrame(animate);
+    }
 
-/* CTA bar */
-.testimonial-cta {
-  margin-top: 3rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-.testimonial-cta p {
-  color: var(--text-500);
-  font-size: 0.95rem;
-}
-.testimonial-cta-btns {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.tct-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.4rem;
-  border-radius: 60px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
-  border: none;
-  font-family: var(--font-body);
-  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
-}
-.tct-btn.whatsapp { background: #25d366; color: white; }
-.tct-btn.whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.35); }
-.tct-btn.copy { background: var(--bg-muted); color: var(--text-700); border: 1.5px solid var(--border); }
-.tct-btn.copy:hover { background: var(--text-900); color: white; transform: translateY(-2px); }
-</style>
+    function init() {
+      resize();
+      createParticles();
 
-<!-- Footer -->
-<footer>
-  <div class="container footer-content">
-    <div class="footer-col">
-      <h3>BrainHub<span class="dot">.</span></h3>
-      <p>Making quality education accessible and free for everyone, everywhere.</p>
-      <button class="timer-toggle" id="timerToggle"><i class="fas fa-clock"></i> Study Timer</button>
-      <a href="https://whatsapp.com/channel/0029VbCA25b9sBHzhZRLXA13" target="_blank" rel="noopener" class="whatsapp-community-btn">
-        <i class="fab fa-whatsapp"></i> Follow Our WhatsApp Channel
-      </a>
-        <a href="https://chat.whatsapp.com/GDEAb5mBMXA7L7h6R4Ck3b?mode=hq2tcli" target="_blank" rel="noopener" class="whatsapp-community-btn">
-        <i class="fab fa-whatsapp"></i> Join Our WhatsApp Group
-      </a>
-    </div>
-    <div class="footer-col">
-      <h4>Platform</h4>
-      <a href="/pages/universities.html">Universities</a>
-      <a href="/pages/quizzes.html">Quizzes</a>
-      <a href="/pages/flashcards.html">Flashcards</a>
-      <h4 style="margin-top:1rem">Version</h4>
-      <p style="color:var(--text-500);font-size:0.9rem;margin-bottom:0.5rem">v4.0</p>
-      <a href="/pages/changelog.html">Changelog</a>
-      
-    </div>
+      if (reducedMotion) {
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(120,165,255,${p.opacity})`;
+          ctx.fill();
+        });
+      } else {
+        animate();
+      }
+    }
 
-    <div class="footer-col">
-      <h4>Support</h4>
-      <a href="/pages/about.html">About Us</a>
-      <a href="/pages/contact.html">Contact Us</a>
-      <h4>Legal</h4>
-      <a href="/pages/privacy-policy.html">Privacy Policy</a>
-      <a href="/pages/terms.html">Terms &amp; Conditions</a>
-    </div>
-  </div>
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(animationFrame);
+      init();
+    });
 
-  <div class="footer-bottom">
-    <p>&copy; 2026 BrainHub. All rights reserved.</p>
-    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center">
-      <p id="realtime-clock" class="clock-text"></p>
-      <button onclick="showKeyboardHint()" title="Keyboard shortcuts"
-        style="background:none;border:1px solid var(--border);color:var(--text-500);padding:0.25rem 0.6rem;border-radius:4px;font-size:0.72rem;cursor:pointer;font-family:var(--font-body)">
-        <kbd style="background:none;border:none;box-shadow:none;padding:0;font-size:0.72rem">?</kbd> Shortcuts
-      </button>
-    </div>
-  </div>
-</footer>
-
-<!-- Mobile Bottom Nav -->
-<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-  <ul>
-    <li><a href="/index.html" data-page="home"><i class="fas fa-home"></i>Home</a></li>
-    <li><button class="nav-ai-btn" onclick="document.getElementById('navMenuBtn').click()"><i class="fas fa-bars"></i> Menu</button></li>
-  </ul>
-</nav>
-
-
-<audio id="timerBeep" preload="auto">
-  <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
-</audio>
-
-<script src="/src/i18n.js"></script>
-<script src="/src/main.js"></script>
-<script src="/src/gamification.js"></script>
-<script src="/src/supabase.js"></script>
-
-<script>
-// PWA Registration
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[SW]', err));
-  });
-}
-
-// PWA Install prompt
-let deferredPrompt = null;
-const pwaBanner = document.getElementById('pwaBanner');
-if (localStorage.getItem('bh-pwa-dismissed') !== '1') {
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault(); deferredPrompt = e;
-    setTimeout(() => pwaBanner?.classList.add('show'), 3000);
-  });
-}
-document.getElementById('pwaInstallBtn')?.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  deferredPrompt = null; pwaBanner?.classList.remove('show');
-  if (outcome === 'accepted') showToast('🎉 BrainHub installed!');
-});
-document.getElementById('pwaDismissBtn')?.addEventListener('click', () => {
-  pwaBanner?.classList.remove('show');
-  localStorage.setItem('bh-pwa-dismissed', '1');
-});
-window.addEventListener('appinstalled', () => {
-  pwaBanner?.classList.remove('show');
-  showToast('✓ BrainHub installed successfully!');
-});
-</script>
-
-
-<!-- ═══════════ MEGA MENU ═══════════ -->
-<div class="mega-menu-overlay" id="megaMenuOverlay" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div class="mega-menu">
-
-    <div class="mega-menu-header">
-      <div class="mega-menu-logo">BrainHub<span class="dot">.</span></div>
-      <button class="mega-menu-close" id="megaMenuClose" aria-label="Close menu">
-        <i class="fas fa-times"></i>
-      </button>
-    </div>
-
-    <div class="mega-menu-body">
-
-      <div class="mm-group">
-        <div class="mm-group-label">📚 Study</div>
-        <a href="/pages/universities.html" class="mm-item">
-          <div class="mm-icon" style="background:#dbeafe;color:#1d4ed8"><i class="fas fa-university"></i></div>
-          <div class="mm-text"><span>Universities</span><small>Notes &amp; past papers</small></div>
-        </a>
-        <a href="/pages/quizzes.html" class="mm-item">
-          <div class="mm-icon" style="background:#ede9fe;color:#6d28d9"><i class="fas fa-brain"></i></div>
-          <div class="mm-text"><span>Quizzes</span><small>100 topic questions</small></div>
-        </a>
-        <a href="/pages/flashcards.html" class="mm-item">
-          <div class="mm-icon" style="background:#dcfce7;color:#15803d"><i class="fas fa-layer-group"></i></div>
-          <div class="mm-text"><span>Flashcards</span><small>Flip card study tool</small></div>
-        </a>
-        <a href="/pages/search.html" class="mm-item">
-          <div class="mm-icon" style="background:#fef9c3;color:#a16207"><i class="fas fa-search"></i></div>
-          <div class="mm-text"><span>Search</span><small>Find any resource</small></div>
-        </a>
-      </div>
-
-      <div class="mm-group">
-        <div class="mm-group-label">🤖 Tools</div>
-        <a href="/pages/quizzes.html" class="mm-item">
-          <div class="mm-icon" style="background:#fce7f3;color:#be185d"><i class="fas fa-stopwatch"></i></div>
-          <div class="mm-text"><span>Quizzes</span><small>Test your knowledge</small></div>
-        </a>
-        <a href="#" onclick="document.getElementById('chatToggleBtn')?.click();document.getElementById('megaMenuOverlay').classList.remove('open');document.body.style.overflow='';return false;" class="mm-item">
-          <div class="mm-icon" style="background:#e0f2fe;color:#0369a1"><i class="fas fa-robot"></i></div>
-          <div class="mm-text"><span>AI Tutor</span><small>Ask anything</small></div>
-        </a>
-      </div>
-
-      <div class="mm-group">
-        <div class="mm-group-label">🌟 Discover</div>
-        <a href="/pages/blog.html" class="mm-item">
-          <div class="mm-icon" style="background:#fce7f3;color:#be185d"><i class="fas fa-pen-nib"></i></div>
-          <div class="mm-text"><span>Blog</span><small>Study tips &amp; guides</small></div>
-        </a>
-        <a href="/pages/contributors.html" class="mm-item">
-          <div class="mm-icon" style="background:#fff7ed;color:#c2410c"><i class="fas fa-users"></i></div>
-          <div class="mm-text"><span>Contributors</span><small>The team</small></div>
-        </a>
-        <a href="/pages/download.html" class="mm-item">
-          <div class="mm-icon" style="background:#e0f2fe;color:#0369a1"><i class="fas fa-download"></i></div>
-          <div class="mm-text"><span>Download App</span><small>Use BrainHub offline</small></div>
-        </a>
-        <a href="/pages/changelog.html" class="mm-item">
-          <div class="mm-icon" style="background:#f0fdf4;color:#15803d"><i class="fas fa-code-branch"></i></div>
-          <div class="mm-text"><span>Changelog</span><small>What's new</small></div>
-        </a>
-      </div>
-
-      <div class="mm-group">
-        <div class="mm-group-label">👤 Account</div>
-        <a href="/pages/profile.html" class="mm-item">
-          <div class="mm-icon" style="background:#ede9fe;color:#7c3aed"><i class="fas fa-chart-bar"></i></div>
-          <div class="mm-text"><span>My Dashboard</span><small>XP, badges &amp; progress</small></div>
-        </a>
-        <a href="/pages/auth.html" class="mm-item" data-auth-show="guest">
-          <div class="mm-icon" style="background:#dbeafe;color:#1d4ed8"><i class="fas fa-sign-in-alt"></i></div>
-          <div class="mm-text"><span>Sign In</span><small>Sync your progress</small></div>
-        </a>
-      </div>
-
-      <div class="mm-group">
-        <div class="mm-group-label">ℹ️ Info</div>
-        <a href="/pages/about.html" class="mm-item">
-          <div class="mm-icon" style="background:#f0fdf4;color:#166534"><i class="fas fa-info-circle"></i></div>
-          <div class="mm-text"><span>About</span><small>Our mission</small></div>
-        </a>
-        <a href="/pages/contact.html" class="mm-item">
-          <div class="mm-icon" style="background:#fef2f2;color:#dc2626"><i class="fas fa-envelope"></i></div>
-          <div class="mm-text"><span>Contact</span><small>Get in touch</small></div>
-        </a>
-        <a href="/pages/privacy-policy.html" class="mm-item">
-          <div class="mm-icon" style="background:#f8fafc;color:#64748b"><i class="fas fa-shield-alt"></i></div>
-          <div class="mm-text"><span>Privacy Policy</span><small>How we protect your data</small></div>
-        </a>
-        <a href="https://github.com/Gabriel-Banda/BrainHub" target="_blank" rel="noopener" class="mm-item">
-          <div class="mm-icon" style="background:#f3f4f6;color:#111827"><i class="fab fa-github"></i></div>
-          <div class="mm-text"><span>GitHub</span><small>Open source</small></div>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  const btn     = document.getElementById('navMenuBtn');
-  const overlay = document.getElementById('megaMenuOverlay');
-  const close   = document.getElementById('megaMenuClose');
-
-  function openMenu() {
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMenu() {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  btn?.addEventListener('click', openMenu);
-  close?.addEventListener('click', closeMenu);
-  // Click outside the panel
-  overlay?.addEventListener('click', e => { if (e.target === overlay) closeMenu(); });
-  // Escape key
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-  // Any link inside closes the menu
-  overlay?.querySelectorAll('a[href]:not([href="#"])').forEach(a => {
-    a.addEventListener('click', closeMenu);
-  });
-})();
-</script>
+    init();
+  </script>
 
 </body>
 </html>
