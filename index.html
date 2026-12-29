@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,9 +19,10 @@
       --purple: #9b6dff;
       --text: #f4f7ff;
       --muted: #929db5;
+      --primary: #ffffff;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -59,6 +59,25 @@
       background-size: 55px 55px;
       mask-image: linear-gradient(to bottom, black, transparent 90%);
       animation: gridMove 25s linear infinite;
+    }
+
+    .aurora {
+      position: absolute;
+      inset: -25%;
+      background:
+        conic-gradient(from 120deg at 50% 50%,
+          transparent 0deg,
+          #4f8cff18 75deg,
+          #9b6dff1c 165deg,
+          #38d9ff14 250deg,
+          transparent 360deg);
+      filter: blur(80px);
+      animation: auroraSpin 28s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auroraSpin {
+      to { transform: rotate(360deg); }
     }
 
     .orb {
@@ -144,12 +163,23 @@
       border-radius: 13px;
       background: linear-gradient(135deg, #4f8cff, #8b5cf6);
       box-shadow: 0 0 30px #4f8cff55;
-      font-size: 23px;
-      animation: logoGlow 3s ease-in-out infinite alternate;
+      animation: logoGlow 3s ease-in-out infinite alternate, iconBreathe 4s ease-in-out infinite;
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      margin-right: 0 !important;
+      color: var(--primary);
     }
 
     @keyframes logoGlow {
       to { box-shadow: 0 0 35px #7d5cff99; }
+    }
+
+    @keyframes iconBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     .nav-status {
@@ -252,13 +282,28 @@
     /* Animated central visual */
 
     .visual {
-      width: 190px;
-      height: 190px;
+      width: 210px;
+      height: 210px;
       margin: 45px auto 30px;
       position: relative;
       display: grid;
       place-items: center;
       animation: appear 1.2s .4s both;
+    }
+
+    .visual-aura {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4f8cff44 0%, #9b6dff22 55%, transparent 75%);
+      animation: auraPulse 3.2s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.18); opacity: 1; }
     }
 
     .visual-core {
@@ -267,11 +312,18 @@
       border-radius: 30px;
       display: grid;
       place-items: center;
-      font-size: 45px;
       background: linear-gradient(145deg, #234b9b, #6639a8);
       box-shadow: 0 0 55px #536eff65, inset 0 0 20px #ffffff25;
       animation: coreFloat 4s ease-in-out infinite;
       z-index: 2;
+    }
+
+    .visual-core svg {
+      width: 46px;
+      height: 46px;
+      margin-right: 0 !important;
+      color: var(--primary);
+      filter: drop-shadow(0 0 10px #38d9ff66);
     }
 
     .ring {
@@ -282,15 +334,21 @@
     }
 
     .ring.one {
-      inset: 4px;
+      inset: 10px;
       border-style: dashed;
     }
 
     .ring.two {
-      inset: 20px;
+      inset: 28px;
       border-color: #9c76ff65;
       animation-direction: reverse;
       animation-duration: 9s;
+    }
+
+    .ring.three {
+      inset: 0;
+      border-color: #38d9ff35;
+      animation-duration: 18s;
     }
 
     .ring::before {
@@ -305,10 +363,97 @@
       box-shadow: 0 0 15px var(--cyan);
     }
 
+    .ring.two::before {
+      background: var(--purple);
+      box-shadow: 0 0 15px var(--purple);
+    }
+
     @keyframes rotate { to { transform: rotate(360deg); } }
 
     @keyframes coreFloat {
       50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    /* Live upgrade progress bar */
+
+    .upgrade-meter {
+      max-width: 480px;
+      margin: 22px auto 0;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid #ffffff14;
+      background: linear-gradient(145deg, #ffffff0b, #ffffff03);
+      backdrop-filter: blur(14px);
+      animation: slideUp 1s .5s both;
+    }
+
+    .upgrade-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a8b7d4;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .upgrade-tag {
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upgrade-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 1.4s infinite;
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: #ffffff10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 78%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--cyan));
+      background-size: 200% 100%;
+      animation: barShift 3s linear infinite, barGrow 1.6s cubic-bezier(.22,1,.36,1) both;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, #ffffff66, transparent);
+      animation: shimmer 2.2s infinite;
+    }
+
+    @keyframes barShift {
+      to { background-position: 200% 0; }
+    }
+
+    @keyframes barGrow {
+      from { width: 12%; }
+      to { width: 78%; }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     /* Feature cards */
@@ -323,6 +468,8 @@
     }
 
     .feature {
+      position: relative;
+      overflow: hidden;
       text-align: left;
       padding: 23px 20px;
       border: 1px solid #ffffff12;
@@ -330,6 +477,23 @@
       border-radius: 17px;
       backdrop-filter: blur(15px);
       transition: .35s ease;
+    }
+
+    .feature::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #ffffff10, transparent);
+      transform: skewX(-20deg);
+      transition: .6s ease;
+      pointer-events: none;
+    }
+
+    .feature:hover::before {
+      left: 140%;
     }
 
     .feature:hover {
@@ -345,9 +509,19 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 20px;
       margin-bottom: 17px;
       background: #568aff1c;
+      color: var(--cyan);
+      transition: transform .35s ease;
+    }
+
+    .feature:hover .feature-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    .feature-icon svg {
+      width: 20px;
+      height: 20px;
     }
 
     .feature h3 {
@@ -361,22 +535,67 @@
       line-height: 1.8;
     }
 
-    /* Return message */
+    /* Assurance & return message */
+
+    .assurance-strip {
+      max-width: 850px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      animation: slideUp 1s .7s both;
+    }
+
+    .assurance-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid #4f8cff28;
+      background: #4f8cff0c;
+      text-align: left;
+      font-size: 12px;
+      color: #c8d5ef;
+      line-height: 1.5;
+      animation: gentlePulse 4s ease-in-out infinite;
+    }
+
+    .assurance-pill:nth-child(2) { animation-delay: -1.3s; }
+    .assurance-pill:nth-child(3) { animation-delay: -2.6s; }
+
+    @keyframes gentlePulse {
+      0%, 100% { border-color: #4f8cff28; }
+      50% { border-color: #38d9ff55; }
+    }
+
+    .assurance-pill svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
 
     .return-message {
-      margin: 42px auto 0;
-      padding: 19px;
-      max-width: 620px;
-      border: 1px solid #ffffff12;
-      border-radius: 15px;
-      background: #ffffff06;
+      margin: 26px auto 0;
+      padding: 22px 24px;
+      max-width: 660px;
+      border: 1px solid #598bff30;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #4f8cff10, #9b6dff08);
+      box-shadow: inset 0 1px 0 #ffffff18;
       animation: slideUp 1s .8s both;
     }
 
     .return-message p {
       font-size: 13px;
-      color: #b9c6df;
-      line-height: 1.8;
+      color: #c7d4ec;
+      line-height: 1.85;
+    }
+
+    .return-message p + p {
+      margin-top: 10px;
+      color: #a8b7d4;
     }
 
     .return-message strong {
@@ -406,6 +625,9 @@
     footer p {
       color: #65718b;
       font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     footer a {
@@ -441,6 +663,12 @@
     }
 
     /* Responsive */
+
+    @media(max-width: 760px) {
+      .assurance-strip {
+        grid-template-columns: 1fr;
+      }
+    }
 
     @media(max-width: 650px) {
       nav { height: 78px; }
@@ -503,6 +731,7 @@
 
   <div class="background">
     <div class="grid-bg"></div>
+    <div class="aurora"></div>
     <div class="orb one"></div>
     <div class="orb two"></div>
     <div class="orb three"></div>
@@ -511,7 +740,9 @@
 
   <nav>
     <a href="#" class="brand">
-      <div class="brand-icon">🧠</div>
+      <div class="brand-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;color:var(--primary)"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
+      </div>
       BrainHub
     </a>
 
@@ -524,7 +755,7 @@
   <main class="hero">
 
     <div class="eyebrow">
-      <span>✦</span> SOMETHING BIG IS IN THE WORKS
+      <span>&#10022;</span> SOMETHING BIG IS IN THE WORKS
     </div>
 
     <h1>
@@ -540,9 +771,13 @@
     </p>
 
     <div class="visual">
+      <div class="visual-aura"></div>
+      <div class="ring three"></div>
       <div class="ring one"></div>
       <div class="ring two"></div>
-      <div class="visual-core">🧠</div>
+      <div class="visual-core">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;color:var(--primary)"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
+      </div>
     </div>
 
     <h2 style="font-size:17px; font-weight:700;">
@@ -553,10 +788,22 @@
       We're building something worth coming back for.
     </p>
 
+    <div class="upgrade-meter">
+      <div class="upgrade-header">
+        <span class="upgrade-tag">SYSTEM UPGRADE IN PROGRESS</span>
+        <span id="statusCycle">Optimizing core modules</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
     <section class="features">
 
       <article class="feature">
-        <div class="feature-icon">⚡</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
         <div>
           <h3>Better Experience</h3>
           <p>Making BrainHub smoother, faster and easier to use.</p>
@@ -564,15 +811,19 @@
       </article>
 
       <article class="feature">
-        <div class="feature-icon">🛠️</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
         <div>
-          <h3>Bug Fixes & Stability</h3>
+          <h3>Bug Fixes &amp; Stability</h3>
           <p>Squashing bugs and improving platform reliability.</p>
         </div>
       </article>
 
       <article class="feature">
-        <div class="feature-icon">🚀</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        </div>
         <div>
           <h3>Exciting New Features</h3>
           <p>Building new tools to make your learning journey better.</p>
@@ -581,11 +832,29 @@
 
     </section>
 
+    <div class="assurance-strip">
+      <div class="assurance-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span><strong>Nothing is lost.</strong> Scheduled maintenance only—your progress and goals remain our top priority.</span>
+      </div>
+      <div class="assurance-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span><strong>Back shortly.</strong> Our team is actively testing and polishing every update before reopening.</span>
+      </div>
+      <div class="assurance-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span><strong>Built to last.</strong> Stronger performance and fewer hiccups for everyday study sessions.</span>
+      </div>
+    </div>
+
     <div class="return-message">
       <p>
         <strong>To our amazing students:</strong> Thank you for being
         part of BrainHub. We're working hard to make your next visit
         even better. Stay curious, keep learning, and we'll see you soon!
+      </p>
+      <p>
+        You can count on us to return with a faster, cleaner platform designed to support your studies every step of the way.
       </p>
     </div>
 
@@ -593,7 +862,11 @@
 
   <footer>
     <div class="footer-inner">
-      <p>© <span id="year"></span> BrainHub. Built with ❤️ for Zambian students.</p>
+      <p>
+        &copy; <span id="year"></span> BrainHub. Built with
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#ff5d8f;vertical-align:middle"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        for Zambian students.
+      </p>
 
       <div class="footer-links">
         <a href="https://github.com/Gabriel-Banda/BrainHub" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -607,14 +880,35 @@
     document.getElementById('year').textContent =
       new Date().getFullYear();
 
-    // Floating particle animation
+    // Rotating assurance status text
+    const statusMessages = [
+      'Optimizing core modules',
+      'Running stability checks',
+      'Polishing study tools',
+      'Preparing faster load times'
+    ];
+    let statusIndex = 0;
+    const statusEl = document.getElementById('statusCycle');
+    const reducedMotion =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion && statusEl) {
+      setInterval(() => {
+        statusIndex = (statusIndex + 1) % statusMessages.length;
+        statusEl.style.opacity = '0';
+        setTimeout(() => {
+          statusEl.textContent = statusMessages[statusIndex];
+          statusEl.style.opacity = '1';
+        }, 180);
+      }, 3200);
+    }
+
+    // Floating particle & constellation animation
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
 
     let particles = [];
     let animationFrame;
-    const reducedMotion =
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -634,10 +928,30 @@
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.25,
         size: Math.random() * 2 + .5,
         speed: Math.random() * .35 + .1,
         opacity: Math.random() * .5 + .1
       }));
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 105) {
+            const alpha = (1 - dist / 105) * 0.14;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(125, 175, 255, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
     }
 
     function animate() {
@@ -645,17 +959,22 @@
 
       particles.forEach(p => {
         p.y -= p.speed;
+        p.x += p.vx;
 
         if (p.y < 0) {
           p.y = window.innerHeight;
           p.x = Math.random() * window.innerWidth;
         }
+        if (p.x < 0) p.x = window.innerWidth;
+        if (p.x > window.innerWidth) p.x = 0;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(120,165,255,${p.opacity})`;
         ctx.fill();
       });
+
+      drawConnections();
 
       animationFrame = requestAnimationFrame(animate);
     }
