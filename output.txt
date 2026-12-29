@@ -1,0 +1,187 @@
+.
+├── 404.html
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── google3208d4b8d72b8c08.html
+├── _headers
+├── i18n
+│   ├── bem.json
+│   ├── en.json
+│   ├── fr.json
+│   ├── nya.json
+│   └── toi.json
+├── index.html
+├── LICENSE
+├── manifest.json
+├── output.txt
+├── pages
+│   ├── about.html
+│   ├── auth.html
+│   ├── blog.html
+│   ├── brainhub-ai.html
+│   ├── changelog.html
+│   ├── checksums.html
+│   ├── contact.html
+│   ├── contributors.html
+│   ├── course.html
+│   ├── doc.html
+│   ├── download.html
+│   ├── flashcards.html
+│   ├── privacy-policy.html
+│   ├── profile.html
+│   ├── quizzes.html
+│   ├── search.html
+│   ├── terms.html
+│   ├── universities
+│   │   ├── cbu
+│   │   │   └── programs
+│   │   │       ├── engineering-drawing
+│   │   │       │   └── ed
+│   │   │       │       ├── exams.html
+│   │   │       │       ├── index.html
+│   │   │       │       ├── notes.html
+│   │   │       │       └── tests.html
+│   │   │       ├── engineering-drawing.html
+│   │   │       ├── natural-sciences
+│   │   │       │   ├── bio110
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   ├── ch110
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   ├── cs110
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   ├── la111
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   ├── ma110
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   └── ph110
+│   │   │       │       ├── exams.html
+│   │   │       │       ├── index.html
+│   │   │       │       ├── notes.html
+│   │   │       │       └── tests.html
+│   │   │       └── natural-sciences.html
+│   │   ├── cbu.html
+│   │   ├── mu
+│   │   ├── mu.html
+│   │   ├── unza
+│   │   │   └── programs
+│   │   │       ├── natural-sciences
+│   │   │       │   ├── BIO1400
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   ├── CHE1000
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   ├── MAT1100
+│   │   │       │   │   ├── exams.html
+│   │   │       │   │   ├── index.html
+│   │   │       │   │   ├── notes.html
+│   │   │       │   │   └── tests.html
+│   │   │       │   └── PHY1010
+│   │   │       │       ├── exams.html
+│   │   │       │       ├── index.html
+│   │   │       │       ├── notes.html
+│   │   │       │       └── tests.html
+│   │   │       └── natural-sciences.html
+│   │   ├── unza.html
+│   │   ├── zut
+│   │   │   └── programs
+│   │   │       ├── communication-skills
+│   │   │       │   └── cs
+│   │   │       │       ├── exams.html
+│   │   │       │       ├── index.html
+│   │   │       │       ├── notes.html
+│   │   │       │       └── tests.html
+│   │   │       ├── communication-skills.html
+│   │   │       ├── software-engineering.html
+│   │   │       └── sowftware-engineering
+│   │   │           └── se
+│   │   │               ├── exams.html
+│   │   │               ├── index.html
+│   │   │               ├── notes.html
+│   │   │               └── tests.html
+│   │   └── zut.html
+│   └── universities.html
+├── public
+│   └── assets
+│       └── images
+│           ├── about-svgrepo-com.svg
+│           ├── ai-platform-svgrepo-com.svg
+│           ├── android-icon-background.png
+│           ├── android-icon-foreground.png
+│           ├── android-icon-monochrome.png
+│           ├── avatar-default.png
+│           ├── blog-svgrepo-com.svg
+│           ├── cloud-download-svgrepo-com.svg
+│           ├── contacts-svgrepo-com.svg
+│           ├── contributors
+│           │   ├── Chimpuki.jpeg
+│           │   ├── Davies.jpeg
+│           │   ├── Gift.jpeg
+│           │   ├── Kisu.jpeg
+│           │   └── Moses.jpeg
+│           ├── discovery-empty.png
+│           ├── favicon.png
+│           ├── icon.png
+│           ├── lock-svgrepo-com.svg
+│           ├── my-learning-empty.png
+│           ├── policy-term-and-condition-term-svgrepo-com.svg
+│           ├── privacy-tips-svgrepo-com.svg
+│           ├── search-empty.png
+│           ├── shield-svgrepo-com.svg
+│           ├── splash-icon.png
+│           ├── team-3-svgrepo-com.svg
+│           ├── uni-logos
+│           │   ├── CBU_Logo.png
+│           │   ├── MU.png
+│           │   ├── unza logo.png
+│           │   └── ZUT Logo.png
+│           ├── university-academy-school-svgrepo-com.svg
+│           ├── user-profile-svgrepo-com.svg
+│           ├── version-history-svgrepo-com.svg
+│           └── welcome-hero.png
+├── README.md
+├── _redirects
+├── robots.txt
+├── search-index.json
+├── sitemap.xml
+├── src
+│   ├── App.jsx
+│   ├── changelog.css
+│   ├── config.js
+│   ├── courses.css
+│   ├── dashboards
+│   │   ├── admin
+│   │   │   └── AdminDashboard.jsx
+│   │   └── ambassador
+│   │       └── AmbassadorDashboard.jsx
+│   ├── discussions.js
+│   ├── doc-security.js
+│   ├── gamification.js
+│   ├── i18n.js
+│   ├── main.js
+│   ├── search.css
+│   ├── style.css
+│   ├── supabaseClient.js
+│   └── supabase.js
+└── sw.js
+
+38 directories, 147 files
